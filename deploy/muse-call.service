@@ -1,0 +1,27 @@
+[Unit]
+Description=muse-call Tailscale-only voice calling service for AI agents
+After=network-online.target tailscaled.service
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=__RUN_USER__
+WorkingDirectory=__REMOTE_DIR__
+EnvironmentFile=__REMOTE_DIR__/.env
+Environment=HF_HOME=__REMOTE_DIR__/models/hf
+Environment=XDG_CACHE_HOME=/tmp/muse-call/cache
+ExecStartPre=/usr/bin/install -d -m 750 /tmp/muse-call /tmp/muse-call/baresip /tmp/muse-call/audio /tmp/muse-call/rec /tmp/muse-call/cache
+ExecStart=__REMOTE_DIR__/.venv/bin/python3 -m muse_call.api
+Restart=on-failure
+RestartSec=5
+MemoryMax=1536M
+NoNewPrivileges=true
+PrivateTmp=false
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=__REMOTE_DIR__/data __REMOTE_DIR__/models -/tmp/muse-call
+
+[Install]
+WantedBy=multi-user.target

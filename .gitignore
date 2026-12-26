@@ -1,0 +1,31 @@
+# Secrets & local config
+.env
+.env.*
+!.env.example
+
+# Runtime data & models
+data/
+models/
+*.wav
+*.ogg
+*.mp3
+*.pcm
+*.onnx
+*.onnx.json
+
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Generated baresip runtime config (contains SIP credentials)
+config/baresip/accounts
+config/baresip/config
+
+# OS files
+.DS_Store
+*.log

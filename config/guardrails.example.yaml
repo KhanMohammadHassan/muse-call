@@ -1,0 +1,43 @@
+# Optional unlimited guardrail preset (opt-in only; copy to config/guardrails.yaml if desired).
+# Keeps SIP allow-list, Bearer auth, Tailscale-only bind, and kill switch active.
+
+timezone: "Asia/Kolkata"
+
+quiet_hours:
+  enabled: false
+  start: "23:00"
+  end: "07:30"
+
+rate_limits:
+  max_calls_per_hour: 0
+  max_calls_per_day: 0
+  min_cooldown_minutes: 0
+
+urgency:
+  allowed_values:
+    - "urgent"
+    - "normal"
+  ring_on:
+    - "urgent"
+    - "normal"
+
+sip:
+  allowed_domain: "sip.linphone.org"
+  ring_timeout_seconds: 30
+  max_transient_retries: 1
+
+message:
+  max_length: 1000
+
+voice:
+  max_turn_seconds: 25
+  silence_timeout_seconds: 2.5
+  max_turns: 3
+  sample_rate: 16000
+
+fallback:
+  bark_on_sip_failure: true
+  telegram_on_unanswered: true
+  telegram_on_quiet_hours: true
+  telegram_on_rate_limit: true
+  telegram_on_normal: true

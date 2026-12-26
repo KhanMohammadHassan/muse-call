@@ -1,0 +1,4 @@
+# Template baresip account for muse-call (rendered to $BARESIP_CONFIG_DIR/accounts with chmod 600).
+# Uses SIP TLS (port 5061) + mandatory SRTP (sdes) against sip.linphone.org.
+# NEVER commit a rendered accounts file containing real credentials.
+"Muse Agent" <sip:__AGENT_SIP_USER__@__SIP_DOMAIN__;transport=tls>;auth_user=__AGENT_SIP_USER__;auth_pass=__AGENT_SIP_PASSWORD__;outbound="sip:__SIP_DOMAIN__:5061;transport=tls";mediaenc=__SIP_MEDIAENC__;medianat=ice;audio_codecs=__AUDIO_CODECS__;regint=300;answermode=manual;stunserver="stun:stun.l.google.com:19302"

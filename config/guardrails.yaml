@@ -1,0 +1,47 @@
+# Guardrails for muse-call (zero-cost personal voice calling for Khan only)
+
+timezone: "Asia/Kolkata"
+
+quiet_hours:
+  enabled: false
+  start: "23:00"
+  end: "07:30"
+  # Disabled per owner preference; set enabled: true to enforce quiet hours again.
+
+rate_limits:
+  # 0 means unlimited (owner preference — SIP allow-list, auth, and kill switch stay active).
+  max_calls_per_hour: 0
+  max_calls_per_day: 0
+  min_cooldown_minutes: 0
+
+urgency:
+  # Owner preference: ring Khan's iPhone on both "urgent" and "normal" calls.
+  # Unanswered or failed calls still fall back to Telegram voice note + text.
+  allowed_values:
+    - "urgent"
+    - "normal"
+  ring_on:
+    - "urgent"
+    - "normal"
+
+sip:
+  # Hard allow-list: outbound dialing is strictly locked to <KHAN_SIP_USER>@<domain>
+  allowed_domain: "sip.linphone.org"
+  ring_timeout_seconds: 30
+  max_transient_retries: 1
+
+message:
+  max_length: 1000
+
+voice:
+  max_turn_seconds: 25
+  silence_timeout_seconds: 2.5
+  max_turns: 3
+  sample_rate: 16000
+
+fallback:
+  bark_on_sip_failure: true
+  telegram_on_unanswered: true
+  telegram_on_quiet_hours: true
+  telegram_on_rate_limit: true
+  telegram_on_normal: true

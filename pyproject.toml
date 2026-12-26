@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muse-call"
+version = "0.1.0"
+description = "Zero-cost two-way voice calling system for kaimuse"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.168.5",
+    "uvicorn==0.58.0",
+    "pydantic==2.14.4",
+    "httpx==0.29.0",
+    "pyyaml==6.0.5",
+    "python-dotenv==1.2.4",
+    "numpy>=1.26,<3",
+]
+
+[project.optional-dependencies]
+voice = [
+    "edge-tts==7.4.2",
+    "piper-tts==1.9.2",
+    "faster-whisper==1.2.1",
+    "av>=14,<19",
+    "silero-vad[onnx-cpu]==6.3",
+]
+dev = [
+    "pytest==9.2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

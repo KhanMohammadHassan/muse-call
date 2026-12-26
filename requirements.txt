@@ -1,0 +1,25 @@
+# Core API & config (Python 3.12 recommended; tested without PyTorch bloat)
+fastapi==0.168.5
+uvicorn==0.58.0
+pydantic==2.14.4
+httpx==0.29.0
+pyyaml==6.0.5
+python-dotenv==1.2.4
+numpy>=1.26,<3
+
+# Local & free neural TTS (hybrid: edge-tts female Hindi/English primary + local piper-tts offline fallback)
+edge-tts==7.4.2
+piper-tts==1.9.2
+
+# Local STT (CRITICAL: av>=19 breaks faster-whisper 1.2.1 with metadata_errors TypeError)
+faster-whisper==1.2.1
+av>=14,<19
+
+# Local VAD (CPU ONNX only — no PyTorch/torchaudio bloat)
+silero-vad[onnx-cpu]==6.3
+
+# Optional backup WebRTC (/talk) — installed in Phase 5
+# aiortc>=1.9
+
+# Testing
+pytest==9.2.0

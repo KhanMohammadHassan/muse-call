@@ -1,0 +1,67 @@
+# Template baresip config for muse-call (baresip 4.14.0+)
+# Rendered into $BARESIP_CONFIG_DIR/config at runtime (default: /tmp/muse-call/baresip/config).
+# Runtime audio paths live under /tmp/muse-call/ so baresip never encounters spaces in paths.
+
+# Core SIP settings
+sip_listen              0.0.0.0:0
+sip_trans_def           tls
+sip_verify_server       yes
+sip_cafile              __SIP_CAFILE__
+
+# Audio settings
+# Default to aufile source (mono pcm_s16le matching call sample rate: 8000 for PCMU, 16000 for Opus/L16).
+# For Phase 1 ring tests without a WAV, ausine can be used: ausine,440
+audio_player            __AUDIO_PLAYER__
+audio_source            __AUDIO_SOURCE__
+audio_alert             __AUDIO_ALERT__
+ausrc_srate             __AUDIO_SRATE__
+auplay_srate            __AUDIO_SRATE__
+audio_level             no
+ausrc_format            s16
+auplay_format           s16
+
+# Disable video completely
+video_size              0x0
+video_fps               0
+
+# Network / NAT traversal
+# Note: Bind control strictly to loopback below. SIP itself uses outbound TLS to sip.linphone.org.
+# ICE/STUN handles NAT/CGNAT traversal for two-way RTP audio on home Wi-Fi, VM NAT, and 4G/5G.
+nat_start               stun
+stun_srv                stun:stun.l.google.com:19302
+
+# Module directory (auto-detected per OS during render)
+module_path             __MODULE_PATH__
+
+# Audio drivers / helpers (loaded BEFORE module_app account.so so codecs/mediaenc exist when accounts load)
+# NOTE: ausine.so (48kHz-only, drops 8kHz G.711 calls) and aubridge.so (loops RX echo back to TX) are excluded.
+module                  auconv.so
+module                  auresamp.so
+module                  aufile.so
+__OPTIONAL_MODULES__
+__SNDFILE_PATH_LINE__
+
+# NAT traversal modules
+module                  stun.so
+module                  turn.so
+module                  ice.so
+
+# Codecs (PCMU/PCMA always present via g711.so; opus.so loaded above when available)
+module                  g711.so
+module                  l16.so
+
+# Encryption (SRTP / DTLS-SRTP)
+module                  srtp.so
+module                  dtls_srtp.so
+
+# Application modules (loaded AFTER codecs, audio, and encryption modules)
+# menu.so registers the dial, hangup, ausrc, and reginfo commands used by ctrl_tcp.so.
+module_app              menu.so
+module_app              account.so
+module_app              ctrl_tcp.so
+
+# Control interface: netstring-framed JSON bound strictly to loopback
+ctrl_tcp_listen         __CTRL_HOST__:__CTRL_PORT__
+
+# Logging
+log_level               info
